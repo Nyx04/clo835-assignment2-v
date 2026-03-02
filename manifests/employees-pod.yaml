@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: employees-pod
+  namespace: employees
+  labels:
+    app: employees
+spec:
+  containers:
+  - name: employees
+    image: 802589870188.dkr.ecr.us-east-1.amazonaws.com/clo835-webapp:latest
+    imagePullPolicy: IfNotPresent
+    ports:
+    - containerPort: 8080
+    env:
+    - name: DBHOST
+      value: "mysql-svc.mysql.svc.cluster.local"
+    - name: DBPORT
+      value: "3306"
+    - name: DBUSER
+      value: "root"
+    - name: DBPWD
+      value: "rootpass"
+    - name: DATABASE
+      value: "employees"
